@@ -1,0 +1,16 @@
+[PASS] zero-argument deploy on the real executor  
+[PASS] non-owner cannot register an agent  
+[PASS] invalid version label rejected  
+[PASS] owner registers agent with a version label  
+[PASS] agent records a decision (case id 1)  
+[PASS] decision carries the agent version and is bound by a commitment  triage-bot-2.1
+[PASS] subject appeals  
+[PASS] permissionless resolution commits DECISION_UPHELD  DECISION_UPHELD
+[PASS] agent track record: 1 decision, 1 upheld  {'decisions': 1, 'indeterminate': 0, 'modified': 0, 'registered': True, 'reversed': 0, 'upheld': 1, 'version': 'triage-bo
+[PASS] validator with identical independent findings agrees  
+[PASS] validator with different findings disagrees  
+[PASS] validator with unusable output disagrees  
+[PASS] unusable model output: case stays APPEAL_SUBMITTED and the track record is untouched  
+[PASS] tampered content rejected before any LLM call  
+[PASS] after an agent upgrade the old decision still resolves with its ORIGINAL version  
+15/15 checks behaved as expected on the real engine

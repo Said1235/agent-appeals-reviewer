@@ -1,0 +1,76 @@
+ 0 validator ignores leader findings: KILLED by tests/direct :: test_validator_disagrees_on_any_finding_difference[not established vs indeterminate-validator_spec1]
+ 1 validator does not check the leader result shape: KILLED by tests/direct :: test_malformed_leader_results_are_rejected_even_if_the_validator_would_agree[not a dict-DECISION_UPHELD]
+ 2 validator agrees with an errored leader: KILLED by tests/direct :: test_leader_error_is_never_agreed_with
+ 3 validator never compares status (OK vs FAILED): SURVIVED
+ 4 validator accepts any matching failure code: KILLED by tests/direct :: test_leader_declared_failure_requires_the_validator_to_observe_the_same_failure
+ 5 validator is unconditionally True: SURVIVED
+ 6 unsandboxed nondet API: KILLED by tests/direct :: test_only_the_sandboxed_nondet_api_and_no_legacy_names[agent_appeals_reviewer.py]
+ 7 failed consensus result stored as verdict: KILLED by tests/direct :: test_cross_manifest_duplicate_evidence_is_shown_but_not_citable
+ 8 missing findings accepted: KILLED by tests/direct :: test_structured_mutations_of_a_valid_result_are_rejected
+ 9 duplicate rule findings accepted: KILLED by tests/direct :: test_unusable_llm_output_reverts_and_leaves_the_case_pending[duplicate rule finding]
+10 finding/reason compatibility not enforced: KILLED by tests/direct :: test_unusable_llm_output_reverts_and_leaves_the_case_pending[invalid reason code]
+11 invented evidence refs accepted: KILLED by tests/direct :: test_cross_manifest_duplicate_evidence_is_shown_but_not_citable
+12 duplicate evidence refs accepted: KILLED by tests/direct :: test_unusable_llm_output_reverts_and_leaves_the_case_pending[duplicate evidence refs]
+13 extra keys in findings accepted: KILLED by tests/direct :: test_structured_mutations_of_a_valid_result_are_rejected
+14 extra top-level keys (overall verdict) accepted: KILLED by tests/direct :: test_unusable_llm_output_reverts_and_leaves_the_case_pending[json but no findings key]
+15 non-canonical leader result accepted: KILLED by tests/direct :: test_malformed_leader_results_are_rejected_even_if_the_validator_would_agree[unsorted findings (not canonical)-bad_leader12]
+16 LLM reply not bounded: KILLED by tests/direct :: test_unusable_llm_output_reverts_and_leaves_the_case_pending[oversized reply]
+17 duplicate JSON keys accepted: KILLED by tests/direct :: test_invalid_policies_are_rejected_and_change_nothing[duplicate json key]
+18 JSON depth not checked: KILLED by tests/direct :: test_invalid_evidence_manifests[deeply nested-doc13-BAD_EVIDENCE_JSON]
+19 outcome uses min instead of max cap: KILLED by tests/direct :: test_derive_outcome_matrix[d9] - Asse...
+20 indeterminate rules never block a MODIFIED: KILLED by tests/direct :: test_derive_outcome_matrix[d4] - Asse...
+21 all-not-established is not REVERSED: KILLED by tests/direct :: test_hostile_text_everywhere_stays_inside_the_single_data_object[inj0]
+22 action commitment not checked: KILLED by tests/direct :: test_failures_and_closures_never_touch_the_track_record
+23 appeal commitment not checked: KILLED by tests/direct :: test_mismatched_bundle_is_rejected_before_any_llm_call[appeal statement changed]
+24 policy hash not checked at resolution: KILLED by tests/direct :: test_mismatched_bundle_is_rejected_before_any_llm_call[newer policy supplied]
+25 terminal case can be resolved again: KILLED by tests/security :: test_transition_table[resolve-UNAPPEALED_CLOSED]
+26 anyone can appeal: KILLED by tests/direct :: test_appeal_authorization - AssertionError...
+27 appeal deadline exclusive: KILLED by tests/direct :: test_appeal_deadline_boundaries[0-True] - ...
+28 closure allowed at the deadline: KILLED by tests/direct :: test_close_unappealed_case - AssertionErro...
+29 owner check removed: KILLED by tests/direct :: test_only_the_owner_registers_agents_and_unknown_agents_have_no_record
+30 action rank not capped by the policy: KILLED by tests/direct :: test_invalid_actions_are_rejected_without_state_change[rank above policy cap]
+31 second appeal not detected: KILLED by tests/direct :: test_appeal_commitment_and_single_appeal
+32 line separators not escaped in the prompt: KILLED by tests/direct :: test_hostile_text_everywhere_stays_inside_the_single_data_object[inj7]
+33 duplicate evidence content accepted: KILLED by tests/direct :: test_duplicate_content_under_different_ids_is_rejected_within_a_manifest
+34 cross-manifest duplicates citable: KILLED by tests/direct :: test_cross_manifest_duplicate_evidence_is_shown_but_not_citable
+35 comment glued under the runner header: KILLED by tests/direct :: test_runner_header_parses_to_exactly_the_pinned_runner[agent_appeals_reviewer.py]
+36 unchanged policy republished: KILLED by tests/direct :: test_publish_policy_versions_and_hash_stability
+37 case id range not checked: KILLED by tests/direct :: test_appeal_authorization - AssertionError...
+38 state always UPHELD: KILLED by tests/direct :: test_worst_case_prompt_fits_the_budget_and_is_still_evaluable
+39 byte bound (multibyte) removed: KILLED by tests/direct :: test_multibyte_text_is_bounded_in_bytes_not_characters
+40 window change alters existing deadlines: KILLED by tests/direct :: test_window_change_does_not_alter_existing_deadlines
+41 ownership transferred without acceptance: KILLED by tests/direct :: test_two_step_ownership_transfer - Assert...
+42 unappealed closure is upheld: KILLED by tests/direct :: test_close_unappealed_case - AssertionErro...
+43 AUDIT appeal commitment not instance-bound (F-01): KILLED by tests/direct :: test_appeal_commitment_and_single_appeal
+44 AUDIT result commitment not instance-bound (F-01): KILLED by tests/direct :: test_happy_path_stores_only_the_accepted_result
+45 AUDIT appeal window floor back to 1 h (F-03): KILLED by tests/direct :: test_appeal_window_bounds[86399-False] - ...
+46 AUDIT case lookup returns another case: KILLED by tests/direct :: test_prompt_marker_depends_on_the_data_so_it_cannot_be_forged
+47 AUDIT validator exception counts as agreement: KILLED by tests/security :: test_validator_with_a_generic_exception_in_its_own_llm_does_not_count_as_agreement
+48 AUDIT provider failure becomes a default NOT_ESTABLISHED verdict: KILLED by tests/direct :: test_llm_provider_failure_is_not_a_verdict
+49 AUDIT current policy used instead of case-bound policy: KILLED by tests/security :: test_old_bundle_still_resolves_after_a_policy_update
+50 AUDIT state written BEFORE consensus completes: KILLED by tests/direct :: test_hostile_text_everywhere_stays_inside_the_single_data_object[inj0]
+51 AUDIT wrong caller identity (origin) for owner checks: KILLED by tests/direct :: test_only_the_owner_registers_agents_and_unknown_agents_have_no_record
+52 AUDIT one criterion finding ignored in the outcome: KILLED by tests/direct :: test_track_record_counts_each_accepted_outcome_exactly_once[spec2-indeterminate]
+53 AUDIT evidence refs not part of canonical findings: KILLED by tests/direct :: test_same_finding_different_evidence_refs_disagrees
+54 AUDIT unknown evidence namespace (APL refs dropped from allowed set): KILLED by tests/direct :: test_policy_and_all_materials_are_present_in_the_prompt_data
+55 AUDIT silence treated as agreement: closure -> UPHELD: KILLED by tests/direct :: test_close_unappealed_case - AssertionErro...
+56 AUDIT moderator may appeal own case: SURVIVED
+57 AUDIT zero-address owner accept: KILLED by tests/security :: test_zero_address_is_never_a_privileged_role
+58 content not bound by the commitment: KILLED by tests/direct :: test_failures_and_closures_never_touch_the_track_record
+59 agent check removed: KILLED by tests/direct :: test_record_authorization_and_party_rules
+60 post-consensus state re-check removed: KILLED by tests/security :: test_F02_post_consensus_state_recheck_prevents_overwriting_an_accepted_verdict
+61 action commitment not instance-bound: KILLED by tests/direct :: test_decision_commitment_matches_an_independent_recomputation
+62 origin used instead of sender for agents: KILLED by tests/direct :: test_hostile_text_everywhere_stays_inside_the_single_data_object[inj0]
+63 ISOLATED provisional write before consensus + re-check removed: KILLED by tests/direct :: test_cross_manifest_duplicate_evidence_is_shown_but_not_citable
+64 NEW agent version not bound in the commitment: KILLED by tests/direct :: test_decision_commitment_matches_an_independent_recomputation
+65 NEW agent version not shown to validators: KILLED by tests/direct :: test_the_reviewing_prompt_names_the_agent_version
+66 NEW decisions counter not incremented: KILLED by tests/direct :: test_decision_records_and_binds_the_agent_version
+67 NEW upheld counter wrong increment: KILLED by tests/direct :: test_track_record_counts_each_accepted_outcome_exactly_once[spec0-upheld]
+68 NEW reversed counted as modified: KILLED by tests/direct :: test_reregistration_keeps_the_track_record_and_updates_only_the_version
+69 NEW re-registration resets the track record: KILLED by tests/direct :: test_reregistration_keeps_the_track_record_and_updates_only_the_version
+70 NEW re-registration keeps the old version: KILLED by tests/direct :: test_decision_records_and_binds_the_agent_version
+71 NEW deregistered agents still count as agents: KILLED by tests/direct :: test_decision_records_and_binds_the_agent_version
+72 NEW deregister is a no-op: KILLED by tests/direct :: test_decision_records_and_binds_the_agent_version
+73 NEW register_agent not owner-only: KILLED by tests/direct :: test_only_the_owner_registers_agents_and_unknown_agents_have_no_record
+74 NEW version label not validated: KILLED by tests/direct :: test_invalid_version_labels_are_rejected[]
+75 NEW case stores a hard-coded version: KILLED by tests/direct :: test_decision_records_and_binds_the_agent_version

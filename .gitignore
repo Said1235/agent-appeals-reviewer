@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.real-engine
+artifacts/
+.env
+*.pyc

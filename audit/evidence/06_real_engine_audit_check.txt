@@ -1,0 +1,25 @@
+[PASS] leader, provider mode 'http500': transaction does not succeed and the case is untouched  INTERNAL_ERROR sending request to module
+[PASS] leader, provider mode 'http429': transaction does not succeed and the case is untouched  INTERNAL_ERROR sending request to module
+[PASS] leader, provider mode 'empty': transaction does not succeed and the case is untouched  USER_ERROR [LLM_ERROR] LLM_UNUSABLE
+[PASS] leader, provider mode 'garbage': transaction does not succeed and the case is untouched  USER_ERROR [LLM_ERROR] LLM_UNUSABLE
+[PASS] after a provider outage a retry succeeds once; a duplicate resolution is rejected  
+[PASS] good leader + validator provider 'http500': validator does NOT agree  kind=INTERNAL_ERROR disagreed=None
+[PASS] good leader + validator provider 'http429': validator does NOT agree  kind=INTERNAL_ERROR disagreed=None
+[PASS] good leader + validator provider 'empty': validator does NOT agree  kind=RETURN disagreed=0
+[PASS] good leader + validator provider 'garbage': validator does NOT agree  kind=RETURN disagreed=0
+[PASS] leader returns a structured failure (garbage) rather than raising  USER_ERROR
+[PASS] leader failure + validator success: DISAGREE  disagreed=0 None
+[PASS] leader failure + validator same failure: agree on the failure (transaction then reverts, nothing stored)  disagreed=None
+[PASS] sender=stranger, origin=OWNER: owner functions are rejected (origin is not authority)  
+[PASS] sender=stranger, origin=SUBJECT: appeal rejected (NOT_SUBJECT / state)  
+[PASS] sender=OWNER, origin=stranger: accepted (the immediate caller is the authority)  None
+[PASS] real runtime: appeal at deadline accepted  None
+[PASS] real runtime: appeal at deadline+1 rejected  [EXPECTED] APPEAL_WINDOW_CLOSED
+[PASS] real runtime: closure AT the deadline second rejected (window still open)  
+[PASS] real runtime: closure one second later -> UNAPPEALED_CLOSED, no outcome  UNAPPEALED_CLOSED
+[PASS] two real instances, identical inputs -> DIFFERENT action commitments (no cross-instance replay)  79955b50e9f2 vs 099c8b89953a
+[PASS] 320 KB content rejected cheaply (BAD_CONTENT)  [EXPECTED] BAD_CONTENT
+[PASS] lone-surrogate JSON escape -> controlled BAD_ENCODING in the real runtime  [EXPECTED] BAD_ENCODING
+[PASS] 5000-digit integer -> controlled user error (no VM crash)  USER_ERROR [EXPECTED] BAD_POLICY_JSON
+[PASS] 500-deep nesting -> controlled BAD_POLICY_JSON  [EXPECTED] BAD_POLICY_JSON
+24/24 audit checks behaved as expected on the real engine

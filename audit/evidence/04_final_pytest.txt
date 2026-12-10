@@ -1,0 +1,2 @@
+XFAIL tests/audit/test_audit_new_surface.py::test_A01_track_record_cannot_be_farmed_by_self_dealing - F-A1 CONFIRMED: the per-agent track record can be inflated by an operator-controlled agent + subject
+621 passed, 1 xfailed in 69.23s (0:01:09)
