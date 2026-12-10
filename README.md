@@ -2,7 +2,7 @@
 
 A GenLayer Intelligent Contract (GenVM v0.4) that lets people **appeal decisions made by automated agents** — a denied request, a flagged account, a blocked action — and have them re-judged, rule by rule, by independent AI validators.
 
-> **Provenance:** adapted from ModerationAppeals, a previously audited contract. The adaptation changes the domain vocabulary and adds the two features listed below; **that audit does not cover this variant.**
+
 
 ## The idea in one minute
 1. The operator deploys the contract (no constructor arguments) and publishes a **charter** — a versioned list of rules, each with a maximum decision severity.
